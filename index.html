@@ -1,328 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nexus Claims - Flight Compensation</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;background:#000;color:#fff;min-height:100vh}
-body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(139,92,246,0.08),transparent);pointer-events:none}
-
-nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:0 48px;height:64px;background:rgba(0,0,0,0.8);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.06)}
-.logo{font-size:13px;font-weight:700;letter-spacing:2px;display:flex;align-items:center;gap:8px}
-.logo-dot{width:6px;height:6px;background:#8b5cf6;border-radius:50%;box-shadow:0 0 8px #8b5cf6}
-.nav-links{display:flex;gap:32px;list-style:none}
-.nav-links a{color:rgba(255,255,255,0.4);text-decoration:none;font-size:13px;transition:color .2s}
-.nav-links a:hover{color:#fff}
-.nav-right{display:flex;gap:8px;align-items:center}
-.lb{padding:4px 10px;border:1px solid rgba(255,255,255,0.08);border-radius:6px;background:transparent;color:rgba(255,255,255,0.4);cursor:pointer;font-size:11px;font-weight:500;font-family:'Inter',sans-serif;transition:all .2s}
-.lb:hover,.lb.active{background:rgba(139,92,246,0.15);border-color:rgba(139,92,246,0.4);color:#a78bfa}
-.btn-nav{padding:8px 16px;background:transparent;border:1px solid rgba(255,255,255,0.15);border-radius:8px;color:#fff;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
-.btn-nav:hover{border-color:rgba(255,255,255,0.4)}
-
-.hero{position:relative;z-index:1;text-align:center;padding:120px 24px 80px}
-.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;margin-bottom:40px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);border-radius:100px;font-size:11px;font-weight:500;color:#a78bfa;letter-spacing:1.5px;text-transform:uppercase}
-.badge-dot{width:5px;height:5px;border-radius:50%;background:#8b5cf6;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
-.hero h1{font-size:76px;font-weight:900;line-height:1.0;letter-spacing:-3px;margin-bottom:28px;max-width:900px;margin-left:auto;margin-right:auto}
-.hero h1 em{font-style:normal;color:#a78bfa}
-.hero p{font-size:17px;color:rgba(255,255,255,0.4);max-width:480px;line-height:1.8;margin:0 auto 48px}
-.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn-p{padding:13px 28px;background:#8b5cf6;border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;box-shadow:0 0 0 1px rgba(139,92,246,0.5),0 8px 32px rgba(139,92,246,0.25);text-decoration:none;display:inline-block;transition:all .2s}
-.btn-p:hover{background:#7c3aed;transform:translateY(-1px);box-shadow:0 0 0 1px rgba(139,92,246,0.6),0 16px 48px rgba(139,92,246,0.35)}
-.btn-s{padding:13px 28px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:rgba(255,255,255,0.7);font-size:14px;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:none;display:inline-block;transition:all .2s}
-.btn-s:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.2);color:#fff}
-
-.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);max-width:800px;margin:0 auto 100px;border:1px solid rgba(255,255,255,0.06);border-radius:16px;overflow:hidden}
-.stat{padding:40px 24px;text-align:center;border-right:1px solid rgba(255,255,255,0.06)}
-.stat:last-child{border-right:none}
-.stat-n{font-size:40px;font-weight:900;letter-spacing:-2px;color:#a78bfa;margin-bottom:6px}
-.stat-l{font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:1.5px;text-transform:uppercase;font-weight:500}
-
-.section{position:relative;z-index:1;padding:0 24px 100px;max-width:600px;margin:0 auto}
-.section-tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8b5cf6;font-weight:600;margin-bottom:16px}
-.section-h{font-size:36px;font-weight:800;letter-spacing:-1px;margin-bottom:12px}
-.section-sub{font-size:15px;color:rgba(255,255,255,0.35);margin-bottom:40px;line-height:1.7}
-
-.card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:36px;transition:border-color .3s}
-.card:hover{border-color:rgba(139,92,246,0.2)}
-.field{margin-bottom:18px}
-.field label{display:block;font-size:11px;font-weight:600;color:rgba(255,255,255,0.3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
-.field input,.field select{width:100%;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;color:#fff;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:all .2s}
-.field input:focus,.field select:focus{border-color:rgba(139,92,246,0.5);background:rgba(139,92,246,0.04)}
-.field input::placeholder{color:rgba(255,255,255,0.2)}
-.field select option{background:#111;color:#fff}
-
-.analyzing{display:none;text-align:center;padding:40px 0}
-.analyzing p{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:20px;letter-spacing:0.5px}
-.dots{display:inline-flex;gap:6px}
-.dot{width:6px;height:6px;background:#8b5cf6;border-radius:50%;animation:bounce .8s infinite}
-.dot:nth-child(2){animation-delay:.15s}
-.dot:nth-child(3){animation-delay:.3s}
-@keyframes bounce{0%,100%{transform:translateY(0);opacity:0.4}50%{transform:translateY(-8px);opacity:1}}
-
-.result{display:none;text-align:center;padding:8px 0}
-.result-label{font-size:11px;letter-spacing:2px;color:rgba(255,255,255,0.3);text-transform:uppercase;margin-bottom:16px}
-.amount-wrap{margin-bottom:8px}
-.amount-display{font-size:88px;font-weight:900;letter-spacing:-4px;line-height:1}
-.currency{font-size:44px;vertical-align:super;color:#8b5cf6}
-.result-sub{font-size:13px;color:rgba(255,255,255,0.3);margin-bottom:28px}
-.result-details{background:rgba(139,92,246,0.05);border:1px solid rgba(139,92,246,0.12);border-radius:12px;padding:20px;margin-bottom:24px;text-align:left}
-.detail-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:13px}
-.detail-row:last-child{border-bottom:none}
-.detail-label{color:rgba(255,255,255,0.35)}
-.detail-value{font-weight:600}
-.detail-value.purple{color:#a78bfa}
-.btn-claim{width:100%;padding:15px;background:#8b5cf6;border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;margin-bottom:10px;transition:all .3s;box-shadow:0 8px 32px rgba(139,92,246,0.25)}
-.btn-claim:hover{background:#7c3aed;transform:translateY(-2px)}
-.btn-reset{width:100%;padding:12px;background:transparent;border:1px solid rgba(255,255,255,0.08);border-radius:10px;color:rgba(255,255,255,0.35);font-size:13px;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s}
-.btn-reset:hover{border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.6)}
-
-.how{position:relative;z-index:1;padding:0 24px 100px;max-width:1000px;margin:0 auto}
-.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.05);border-radius:16px;overflow:hidden}
-.how-card{padding:32px 24px;background:#000;transition:background .3s}
-.how-card:hover{background:rgba(139,92,246,0.04)}
-.how-n{font-size:11px;color:#8b5cf6;letter-spacing:2px;font-weight:600;margin-bottom:16px}
-.how-card h3{font-size:15px;font-weight:700;margin-bottom:8px}
-.how-card p{font-size:13px;color:rgba(255,255,255,0.3);line-height:1.7}
-
-.form-section{position:relative;z-index:1;padding:0 24px 100px;max-width:560px;margin:0 auto}
-
-footer{position:relative;z-index:1;padding:32px 48px;border-top:1px solid rgba(255,255,255,0.05);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-footer p{font-size:12px;color:rgba(255,255,255,0.2)}
-footer span{color:#8b5cf6}
-
-.error-box{display:none;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:12px 16px;font-size:13px;color:#f87171;margin-top:12px;text-align:center}
-
-@media(max-width:768px){
-  nav{padding:0 20px}
-  .nav-links{display:none}
-  .hero h1{font-size:42px;letter-spacing:-1.5px}
-  .stats{grid-template-columns:1fr 1fr}
-  .stat{border-right:none;border-bottom:1px solid rgba(255,255,255,0.06)}
-  .how-grid{grid-template-columns:1fr 1fr}
-  footer{flex-direction:column;text-align:center;padding:24px}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certainty Protocol | Material Fingerprinting</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cairo:wght@300;400;600&display=swap');
+        :root { --gold: #C9A84C; --leather-dark: #0A0A0A; --leather-surface: #1A1A1A; --text-primary: #F0E6D0; }
+        body { background-color: var(--leather-dark); color: var(--text-primary); font-family: 'Cairo', sans-serif; min-height: 100vh; background-image: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0a0a0a 100%); margin: 0; }
+        header { text-align: center; padding: 60px 20px; border-bottom: 1px solid rgba(201, 168, 76, 0.1); }
+        .logo { font-family: 'Playfair Display', serif; font-size: 42px; letter-spacing: 5px; color: var(--gold); margin-bottom: 10px; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+        .module { background: var(--leather-surface); border: 1px solid rgba(201, 168, 76, 0.15); padding: 20px; border-radius: 4px; margin-bottom: 20px; }
+        .btn { background: var(--gold); color: black; border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; width: 100%; }
+        input { background: #000; border: 1px solid var(--gold); color: white; padding: 10px; width: 100%; margin-bottom: 15px; }
+    </style>
 </head>
 <body>
-
-<nav>
-  <div class="logo"><div class="logo-dot"></div>NEXUS CLAIMS</div>
-  <ul class="nav-links">
-    <li><a href="#how" data-i18n="n1">How it works</a></li>
-    <li><a href="#check" data-i18n="n2">Check claim</a></li>
-    <li><a href="#form" data-i18n="n3">File claim</a></li>
-  </ul>
-  <div class="nav-right">
-    <button class="lb active" onclick="L('en',this)">EN</button>
-    <button class="lb" onclick="L('ar',this)">AR</button>
-    <button class="lb" onclick="L('de',this)">DE</button>
-    <button class="lb" onclick="L('fr',this)">FR</button>
-    <button class="lb" onclick="L('zh',this)">ZH</button>
-    <button class="lb" onclick="L('hi',this)">HI</button>
-    <button class="btn-nav" data-i18n="nav_btn">Get Started</button>
-  </div>
-</nav>
-
-<section class="hero">
-  <div class="badge"><div class="badge-dot"></div><span data-i18n="badge">EU REGULATION EC 261/2004</span></div>
-  <h1><span data-i18n="h1">Your Flight Was Delayed.</span><br><em data-i18n="h2">Get What You're Owed.</em></h1>
-  <p data-i18n="hsub">Airlines owe you up to €600. We claim it for you — no win, no fee, zero risk.</p>
-  <div class="hero-btns">
-    <a href="#check" class="btn-p" data-i18n="b1">Check My Compensation →</a>
-    <a href="#how" class="btn-s" data-i18n="b2">How it works</a>
-  </div>
-</section>
-
-<div class="stats">
-  <div class="stat"><div class="stat-n">€600</div><div class="stat-l" data-i18n="s1">Max Per Person</div></div>
-  <div class="stat"><div class="stat-n">3hrs</div><div class="stat-l" data-i18n="s2">Min Delay</div></div>
-  <div class="stat"><div class="stat-n">98%</div><div class="stat-l" data-i18n="s3">Success Rate</div></div>
-  <div class="stat"><div class="stat-n">25%</div><div class="stat-l" data-i18n="s4">Fee If We Win</div></div>
-</div>
-
-<div class="section" id="check">
-  <div class="section-tag" data-i18n="ctag">COMPENSATION CALCULATOR</div>
-  <h2 class="section-h" data-i18n="ch">Check Your Claim</h2>
-  <p class="section-sub" data-i18n="csub">Takes under 60 seconds. Completely free.</p>
-  <div class="card">
-    <div id="formPart">
-      <div class="field"><label data-i18n="fl">FLIGHT NUMBER</label><input type="text" id="fn" placeholder="e.g. LH1234"></div>
-      <div class="field"><label data-i18n="fd">FLIGHT DATE</label><input type="date" id="fd" max=""></div>
-      <div class="field"><label data-i18n="ff">FROM</label><input type="text" id="ff" placeholder="e.g. London Heathrow (LHR)"></div>
-      <div class="field"><label data-i18n="ft2">TO</label><input type="text" id="ft" placeholder="e.g. Frankfurt (FRA)"></div>
-      <div class="field">
-        <label data-i18n="dd">DELAY DURATION</label>
-        <select id="dl">
-          <option value="" data-i18n="dsel">Select delay...</option>
-          <option value="3">3 hours</option>
-          <option value="4">4 hours</option>
-          <option value="5">5 hours</option>
-          <option value="6">6+ hours</option>
-          <option value="cancelled">Cancelled</option>
-        </select>
-      </div>
-      <button class="btn-p" style="width:100%;margin-top:4px" onclick="startCheck()" data-i18n="cbtn">Calculate →</button>
-      <div class="error-box" id="err"></div>
+    <header>
+        <div class="logo">CERTAINTY PROTOCOL</div>
+        <div style="color:var(--gold); font-size:12px; letter-spacing:3px;">MATERIAL FINGERPRINTING</div>
+    </header>
+    <div class="container">
+        <div class="module">
+            <h3 style="color:var(--gold); margin-bottom:15px;">تفعيل النظام</h3>
+            <input type="password" placeholder="أدخل مفتاح API هنا">
+            <button class="btn">تفعيل بنقرة واحدة</button>
+        </div>
+        <div class="module">
+            <h3 style="color:var(--gold); margin-bottom:15px;">وحدة الفحص المادي</h3>
+            <div style="height:200px; background:#000; display:flex; align-items:center; justify-content:center; margin-bottom:15px; border:1px solid #333;">
+                <p style="color:#444;">[ النظام جاهز للمسح الضوئي ]</p>
+            </div>
+            <button class="btn">بدء تحليل البصمة المادية</button>
+        </div>
     </div>
-
-    <div class="analyzing" id="anim">
-      <p id="animTxt">Analyzing your flight...</p>
-      <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-    </div>
-
-    <div class="result" id="res">
-      <p class="result-label" data-i18n="rlabel">YOUR ESTIMATED COMPENSATION</p>
-      <div class="amount-wrap">
-        <div class="amount-display"><span class="currency">€</span><span id="rnum">0</span></div>
-      </div>
-      <p class="result-sub" id="rsub">Based on EU Regulation EC 261/2004</p>
-      <div class="result-details" id="rdetails"></div>
-      <button class="btn-claim" onclick="goForm()" data-i18n="rclaim">Claim Now — No Win No Fee →</button>
-      <button class="btn-reset" onclick="resetAll()" data-i18n="rreset">← Check Another Flight</button>
-    </div>
-  </div>
-</div>
-
-<div class="how" id="how">
-  <div style="text-align:center;margin-bottom:48px">
-    <div class="section-tag" style="justify-content:center;display:flex" data-i18n="htag">THE PROCESS</div>
-    <h2 class="section-h" data-i18n="hh">Simple. Fast. Risk-free.</h2>
-  </div>
-  <div class="how-grid">
-    <div class="how-card"><div class="how-n">01</div><h3 data-i18n="h1t">Check</h3><p data-i18n="h1p">Enter your flight details and instantly see if you qualify.</p></div>
-    <div class="how-card"><div class="how-n">02</div><h3 data-i18n="h2t">Submit</h3><p data-i18n="h2p">Complete your details and sign the legal authorization.</p></div>
-    <div class="how-card"><div class="how-n">03</div><h3 data-i18n="h3t">We Fight</h3><p data-i18n="h3p">Our legal team handles everything with the airline.</p></div>
-    <div class="how-card"><div class="how-n">04</div><h3 data-i18n="h4t">Get Paid</h3><p data-i18n="h4p">Receive your compensation. We take 25% only if successful.</p></div>
-  </div>
-</div>
-
-<div class="form-section" id="form">
-  <div class="section-tag" data-i18n="ftag">FILE YOUR CLAIM</div>
-  <h2 class="section-h" data-i18n="fh">Start Your Claim</h2>
-  <p class="section-sub" data-i18n="fsub">Free to start. We only charge if we win.</p>
-  <div class="card">
-    <div class="field"><label data-i18n="fname">FULL NAME</label><input type="text" placeholder="John Smith"></div>
-    <div class="field"><label data-i18n="femail">EMAIL</label><input type="email" placeholder="john@example.com"></div>
-    <div class="field"><label data-i18n="fphone">PHONE</label><input type="tel" placeholder="+1 234 567 8900"></div>
-    <div class="field"><label data-i18n="fairline">AIRLINE</label><input type="text" placeholder="e.g. Lufthansa"></div>
-    <button class="btn-p" style="width:100%" data-i18n="fsubmit">Submit My Claim →</button>
-  </div>
-</div>
-
-<footer>
-  <p>© 2025 <span>NEXUS OPS SYSTEMS</span> · nexus.ops.systems@gmail.com</p>
-  <p data-i18n="footer">Powered by AI & Automation</p>
-</footer>
-
-<script>
-// تاريخ اليوم
-document.getElementById('fd').max = new Date().toISOString().split('T')[0];
-
-// الترجمات
-const T={
-  en:{n1:'How it works',n2:'Check claim',n3:'File claim',nav_btn:'Get Started',badge:'EU REGULATION EC 261/2004',h1:'Your Flight Was Delayed.',h2:"Get What You're Owed.",hsub:'Airlines owe you up to €600. We claim it for you — no win, no fee, zero risk.',b1:'Check My Compensation →',b2:'How it works',s1:'Max Per Person',s2:'Min Delay',s3:'Success Rate',s4:'Fee If We Win',ctag:'COMPENSATION CALCULATOR',ch:'Check Your Claim',csub:'Takes under 60 seconds. Completely free.',fl:'FLIGHT NUMBER',fd:'FLIGHT DATE',ff:'FROM',ft2:'TO',dd:'DELAY DURATION',dsel:'Select delay...',cbtn:'Calculate →',rlabel:'YOUR ESTIMATED COMPENSATION',rclaim:'Claim Now — No Win No Fee →',rreset:'← Check Another Flight',htag:'THE PROCESS',hh:'Simple. Fast. Risk-free.',h1t:'Check',h1p:'Enter your flight details and instantly see if you qualify.',h2t:'Submit',h2p:'Complete your details and sign the legal authorization.',h3t:'We Fight',h3p:'Our legal team handles everything with the airline.',h4t:'Get Paid',h4p:'Receive your compensation. We take 25% only if successful.',ftag:'FILE YOUR CLAIM',fh:'Start Your Claim',fsub:'Free to start. We only charge if we win.',fname:'FULL NAME',femail:'EMAIL',fphone:'PHONE',fairline:'AIRLINE',fsubmit:'Submit My Claim →',footer:'Powered by AI & Automation'},
-  ar:{n1:'كيف نعمل',n2:'تحقق',n3:'قدم مطالبة',nav_btn:'ابدأ الآن',badge:'تعويض الرحلات EU 261/2004',h1:'رحلتك تأخرت.',h2:'احصل على حقك.',hsub:'شركات الطيران مدينة لك بحتى 600 يورو. نطالب بها نيابة عنك — لا نجاح لا رسوم.',b1:'تحقق من تعويضي ←',b2:'كيف نعمل',s1:'أقصى تعويض',s2:'أدنى تأخير',s3:'نسبة النجاح',s4:'عمولتنا عند النجاح',ctag:'حاسبة التعويض',ch:'تحقق من مطالبتك',csub:'أقل من 60 ثانية. مجاناً تماماً.',fl:'رقم الرحلة',fd:'تاريخ الرحلة',ff:'من',ft2:'إلى',dd:'مدة التأخير',dsel:'اختر مدة التأخير...',cbtn:'احسب ←',rlabel:'تعويضك المتوقع',rclaim:'اطالب الآن — لا نجاح لا رسوم ←',rreset:'← تحقق من رحلة أخرى',htag:'العملية',hh:'بسيط. سريع. بدون مخاطر.',h1t:'تحقق',h1p:'أدخل بيانات رحلتك واعرف أحقيتك فوراً.',h2t:'أرسل',h2p:'أدخل بياناتك ووقّع التفويض القانوني.',h3t:'نحن نحارب',h3p:'فريقنا القانوني يتولى كل شيء.',h4t:'استلم أموالك',h4p:'تصلك أموالك. نأخذ 25% عند النجاح فقط.',ftag:'قدم مطالبتك',fh:'ابدأ مطالبتك',fsub:'مجاني للبدء. نأخذ عمولة عند النجاح فقط.',fname:'الاسم الكامل',femail:'البريد الإلكتروني',fphone:'رقم الهاتف',fairline:'شركة الطيران',fsubmit:'أرسل مطالبتي ←',footer:'مدعوم بالذكاء الاصطناعي'},
-  de:{n1:'So funktionierts',n2:'Anspruch prüfen',n3:'Antrag stellen',nav_btn:'Jetzt starten',badge:'EU-VERORDNUNG EG 261/2004',h1:'Ihr Flug hatte Verspätung.',h2:'Holen Sie sich Ihr Geld.',hsub:'Airlines schulden Ihnen bis zu 600€. Wir fordern es ein — kein Erfolg, keine Gebühren.',b1:'Meinen Anspruch prüfen →',b2:'So funktionierts',s1:'Max. Entschädigung',s2:'Min. Verspätung',s3:'Erfolgsquote',s4:'Gebühr bei Erfolg',ctag:'ENTSCHÄDIGUNGSRECHNER',ch:'Anspruch prüfen',csub:'Unter 60 Sekunden. Völlig kostenlos.',fl:'FLUGNUMMER',fd:'FLUGDATUM',ff:'VON',ft2:'NACH',dd:'VERSPÄTUNG',dsel:'Verspätung wählen...',cbtn:'Berechnen →',rlabel:'IHRE GESCHÄTZTE ENTSCHÄDIGUNG',rclaim:'Jetzt einfordern →',rreset:'← Anderen Flug prüfen',htag:'DER PROZESS',hh:'Einfach. Schnell. Risikofrei.',h1t:'Prüfen',h1p:'Flugdaten eingeben und sofort prüfen.',h2t:'Einreichen',h2p:'Formular ausfüllen und unterschreiben.',h3t:'Wir kämpfen',h3p:'Unser Team übernimmt alles.',h4t:'Bezahlt werden',h4p:'Entschädigung direkt erhalten.',ftag:'ANTRAG STELLEN',fh:'Antrag stellen',fsub:'Kostenlos starten.',fname:'VOLLSTÄNDIGER NAME',femail:'E-MAIL',fphone:'TELEFON',fairline:'FLUGGESELLSCHAFT',fsubmit:'Antrag einreichen →',footer:'Powered by KI & Automatisierung'},
-  fr:{n1:'Comment ça marche',n2:'Vérifier',n3:'Déposer',nav_btn:'Commencer',badge:'RÈGLEMENT UE CE 261/2004',h1:'Votre vol était en retard.',h2:'Obtenez ce qui vous est dû.',hsub:"Les compagnies vous doivent jusqu'à 600€. Sans succès, sans frais.",b1:'Vérifier ma réclamation →',b2:'Comment ça marche',s1:'Indemnisation max',s2:'Retard min',s3:'Taux de succès',s4:'Frais si succès',ctag:'CALCULATEUR',ch:'Vérifier votre réclamation',csub:'Moins de 60 secondes. Gratuit.',fl:'NUMÉRO DE VOL',fd:'DATE DU VOL',ff:'DE',ft2:'À',dd:'DURÉE DU RETARD',dsel:'Sélectionner...',cbtn:'Calculer →',rlabel:'VOTRE INDEMNISATION ESTIMÉE',rclaim:'Réclamer maintenant →',rreset:'← Vérifier un autre vol',htag:'LE PROCESSUS',hh:'Simple. Rapide. Sans risque.',h1t:'Vérifier',h1p:'Entrez vos données de vol.',h2t:'Soumettre',h2p:'Remplissez le formulaire.',h3t:'Nous combattons',h3p:'Notre équipe gère tout.',h4t:'Soyez payé',h4p:'Recevez votre indemnisation.',ftag:'DÉPOSER',fh:'Commencer',fsub:'Gratuit pour commencer.',fname:'NOM COMPLET',femail:'EMAIL',fphone:'TÉLÉPHONE',fairline:'COMPAGNIE',fsubmit:'Soumettre →',footer:'Propulsé par IA'},
-  zh:{n1:'如何运作',n2:'检查索赔',n3:'提交索赔',nav_btn:'开始',badge:'欧盟法规 EC 261/2004',h1:'您的航班延误了。',h2:'获得您应得的赔偿。',hsub:'航空公司欠您高达600欧元。我们为您索赔——不成功不收费。',b1:'检查我的赔偿 →',b2:'如何运作',s1:'最高赔偿',s2:'最低延误',s3:'成功率',s4:'成功后收费',ctag:'赔偿计算器',ch:'检查您的索赔',csub:'不到60秒。完全免费。',fl:'航班号',fd:'航班日期',ff:'出发地',ft2:'目的地',dd:'延误时长',dsel:'选择延误时长...',cbtn:'计算 →',rlabel:'您的预计赔偿',rclaim:'立即索赔 →',rreset:'← 检查其他航班',htag:'流程',hh:'简单。快速。零风险。',h1t:'检查',h1p:'输入航班详情。',h2t:'提交',h2p:'填写表格。',h3t:'我们争取',h3p:'我们处理一切。',h4t:'获得赔偿',h4p:'直接收到赔偿。',ftag:'提交索赔',fh:'开始索赔',fsub:'免费开始。',fname:'全名',femail:'电子邮件',fphone:'电话',fairline:'航空公司',fsubmit:'提交索赔 →',footer:'由AI驱动'},
-  hi:{n1:'कैसे काम करता है',n2:'दावा जांचें',n3:'दावा करें',nav_btn:'शुरू करें',badge:'ईयू विनियमन EC 261/2004',h1:'आपकी उड़ान में देरी हुई।',h2:'अपना हक पाएं।',hsub:'एयरलाइंस आपको €600 तक देती हैं। हम दावा करते हैं — जीत नहीं तो शुल्क नहीं।',b1:'मेरा मुआवज़ा जांचें →',b2:'कैसे काम करता है',s1:'अधिकतम मुआवज़ा',s2:'न्यूनतम देरी',s3:'सफलता दर',s4:'जीत पर शुल्क',ctag:'मुआवज़ा कैलकुलेटर',ch:'अपना दावा जांचें',csub:'60 सेकंड से कम। बिल्कुल मुफ़्त।',fl:'उड़ान संख्या',fd:'उड़ान तिथि',ff:'से',ft2:'तक',dd:'देरी की अवधि',dsel:'देरी चुनें...',cbtn:'गणना करें →',rlabel:'आपका अनुमानित मुआवज़ा',rclaim:'अभी दावा करें →',rreset:'← दूसरी उड़ान जांचें',htag:'प्रक्रिया',hh:'सरल। तेज़। जोखिम मुक्त।',h1t:'जांचें',h1p:'उड़ान विवरण दर्ज करें।',h2t:'जमा करें',h2p:'फ��र्म भरें।',h3t:'हम लड़ते हैं',h3p:'हमारी टीम सब संभालती है।',h4t:'भुगतान पाएं',h4p:'सीधे मुआवज़ा प्राप्त करें।',ftag:'दावा दर्ज करें',fh:'दावा शुरू करें',fsub:'शुरू करना मुफ़्त।',fname:'पूरा नाम',femail:'ईमेल',fphone:'फ़ोन',fairline:'एयरलाइन',fsubmit:'दावा जमा करें →',footer:'AI द्वारा संचालित'}
-};
-
-function L(lang,btn){
-  const t=T[lang];if(!t)return;
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const k=el.getAttribute('data-i18n');
-    if(t[k]!==undefined)el.textContent=t[k];
-  });
-  document.querySelectorAll('.lb').forEach(b=>b.classList.remove('active'));
-  if(btn)btn.classList.add('active');
-  localStorage.setItem('nx_lang',lang);
-}
-
-function startCheck(){
-  const fn=document.getElementById('fn').value.trim();
-  const fd=document.getElementById('fd').value;
-  const ff=document.getElementById('ff').value.trim();
-  const ft=document.getElementById('ft').value.trim();
-  const dl=document.getElementById('dl').value;
-  const err=document.getElementById('err');
-  err.style.display='none';
-  if(!fn||!fd||!ff||!ft||!dl){
-    err.textContent='Please fill in all fields.';
-    err.style.display='block';
-    return;
-  }
-  document.getElementById('formPart').style.display='none';
-  document.getElementById('anim').style.display='block';
-  const steps=['Checking EU flight regulations...','Verifying route eligibility...','Calculating compensation...','Finalizing your results...'];
-  let i=0;
-  const iv=setInterval(()=>{
-    if(i<steps.length){document.getElementById('animTxt').textContent=steps[i];i++;}
-  },900);
-  setTimeout(()=>{
-    clearInterval(iv);
-    const result=calcComp(ff,ft,dl);
-    showResult(result);
-  },3800);
-}
-
-function calcComp(from,to,delay){
-  const long=['dubai','riyadh','jeddah','doha','singapore','tokyo','new york','los angeles','chicago','sydney','bangkok','mumbai','delhi','beijing','shanghai','hong kong','toronto','montreal','vancouver'];
-  const med=['istanbul','cairo','casablanca','tunis','amman','beirut','tehran','karachi','moscow','nairobi','lagos'];
-  const r=(from+to).toLowerCase();
-  let amount=250,type='short',dist=900;
-  if(long.some(k=>r.includes(k))){amount=600;type='long';dist=5200;}
-  else if(med.some(k=>r.includes(k))){amount=400;type='medium';dist=2400;}
-  return{eligible:true,amount,type,dist,delay,fee:Math.round(amount*.25),receive:Math.round(amount*.75),prob:91,weeks:8};
-}
-
-function showResult(d){
-  document.getElementById('anim').style.display='none';
-  document.getElementById('res').style.display='block';
-  animCount(0,d.amount,2000);
-  document.getElementById('rsub').textContent=`EU EC 261/2004 · ${d.type} haul · ~${d.dist.toLocaleString()}km`;
-  document.getElementById('rdetails').innerHTML=`
-    <div class="detail-row"><span class="detail-label">Total Compensation</span><span class="detail-value purple">€${d.amount}</span></div>
-    <div class="detail-row"><span class="detail-label">You Receive</span><span class="detail-value purple">€${d.receive}</span></div>
-    <div class="detail-row"><span class="detail-label">Our Fee (25%)</span><span class="detail-value">€${d.fee} — only if successful</span></div>
-    <div class="detail-row"><span class="detail-label">Success Probability</span><span class="detail-value">${d.prob}%</span></div>
-    <div class="detail-row"><span class="detail-label">Processing Time</span><span class="detail-value">~${d.weeks} weeks</span></div>
-  `;
-}
-
-function animCount(s,e,dur){
-  const el=document.getElementById('rnum');
-  const t0=performance.now();
-  function up(t){
-    const p=Math.min((t-t0)/dur,1);
-    const ease=1-Math.pow(1-p,4);
-    el.textContent=Math.round(s+(e-s)*ease).toLocaleString();
-    if(p<1)requestAnimationFrame(up);
-    else{el.style.transform='scale(1.04)';setTimeout(()=>el.style.transform='scale(1)',120);}
-  }
-  requestAnimationFrame(up);
-}
-
-function resetAll(){
-  document.getElementById('res').style.display='none';
-  document.getElementById('formPart').style.display='block';
-  ['fn','fd','ff','ft'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('dl').value='';
-}
-
-function goForm(){document.getElementById('form').scrollIntoView({behavior:'smooth'});}
-
-window.onload=()=>{
-  const s=localStorage.getItem('nx_lang')||'en';
-  const b=document.querySelector(`.lb[onclick="L('${s}',this)"]`);
-  L(s,b);
-};
-</script>
 </body>
 </html>
